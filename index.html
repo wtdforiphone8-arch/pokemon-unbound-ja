@@ -1,2 +1,454 @@
 ﻿<!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><title>Pokemon Unbound Japanese Patch</title></head><body><p>Coming soon.</p></body></html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokémon Unbound 日本語化パッチ（先行版 0.7）Webパッチャー</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --border: #d8dee9;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-disabled: #93c5fd;
+      --ok-bg: #ecfdf5;
+      --ok-border: #6ee7b7;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #fca5a5;
+      --err-text: #991b1b;
+      --note-bg: #eff6ff;
+      --note-border: #bfdbfe;
+      --note-text: #1e40af;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      line-height: 1.35;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .privacy-box {
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      color: var(--note-text);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+    .step-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+    .file-input-wrap {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #fafbfd;
+      margin-bottom: 14px;
+    }
+    input[type="file"] {
+      width: 100%;
+      font-size: 0.95rem;
+    }
+    .file-meta {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    button.primary {
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    button.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+    button.primary:disabled {
+      background: var(--accent-disabled);
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      display: none;
+      white-space: pre-line;
+    }
+    .status.info {
+      display: block;
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      color: var(--note-text);
+    }
+    .status.ok {
+      display: block;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+    .status.err {
+      display: block;
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+      font-weight: 600;
+    }
+    .status a {
+      color: inherit;
+      text-decoration: underline;
+    }
+    .status.err a {
+      color: #7f1d1d;
+    }
+    .status-link-wrap {
+      margin-top: 8px;
+    }
+    .iphone-note {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+    ul {
+      margin: 0;
+      padding-left: 1.25em;
+      font-size: 0.93rem;
+    }
+    li + li {
+      margin-top: 4px;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.88em;
+      word-break: break-all;
+    }
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Pokémon Unbound 日本語化パッチ（先行版 0.7）</h1>
+      <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー</p>
+    </header>
+
+    <section class="card">
+      <div class="privacy-box">
+        選んだROMファイルは<strong>すべてブラウザ内で処理されます</strong>。どこにもアップロードされません。
+      </div>
+
+      <label class="step-label" for="rom-input">1. 英語版 Pokémon Unbound（32MB）のROMを選ぶ</label>
+      <div class="file-input-wrap">
+        <input id="rom-input" type="file" accept=".gba,application/octet-stream">
+        <div id="file-meta" class="file-meta">ファイル未選択（対象：英語版 Pokémon Unbound 32MB / .gba）</div>
+      </div>
+
+      <button id="patch-btn" class="primary" type="button" disabled>パッチを読み込み中…</button>
+
+      <div id="status-box" class="status" role="status" aria-live="polite"></div>
+
+      <p class="iphone-note">
+        ※ iPhone をお使いの方へ：ダウンロードしたファイル名が <code>.gba.txt</code> になったら、ファイルアプリで <code>.txt</code> を消してください。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>対象ROM・パッチ情報</h2>
+      <ul>
+        <li>パッチ：<code>unbound-ja-0.7.bps</code>（先行版 0.7）</li>
+        <li>出力ファイル名：<code>unbound-ja.gba</code></li>
+        <li>対象ROM：英語版 Pokémon Unbound（33,554,432 バイト / 32MB）</li>
+        <li>日本語版ファイアレッドのROMには当てられません。</li>
+        <li>元ROM MD5：<code>9cad8e771940e7f7094d13911552cef0</code></li>
+        <li>元ROM SHA-256：<code>7aa25bbf568f7cfcf6ee1cf2e9e6ff637350b3d0705c2375cabb6baa7d9739f7</code></li>
+        <li>既知の未対応：タイプアイコンは英語のまま／かんたん会話は英語のまま／未適用の小修正が数件（0.8で対応予定）</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>
+        誤字・不具合の報告は <a href="https://github.com/wtdforiphone8-arch/pokemon-unbound-ja/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> までお願いします。
+      </p>
+      <p>
+        パッチ適用エンジン：<a href="./lib/rom-patcher-js/LICENSE">RomPatcher.js</a> (MIT License, Copyright (c) 2017-2024 Marc Robledo)
+      </p>
+    </footer>
+  </main>
+
+  <script src="./lib/rom-patcher-js/HashCalculator.js"></script>
+  <script src="./lib/rom-patcher-js/BinFile.js"></script>
+  <script src="./lib/rom-patcher-js/RomPatcher.format.bps.js"></script>
+  <script>
+    (function () {
+      const PATCH_URL = './unbound-ja-0.7.bps';
+      const OUTPUT_FILENAME = 'unbound-ja.gba';
+      const FIRERED_ROM_SIZE = 16777216;
+      const FIRERED_URL = 'https://www.pokecommunity.com/showthread.php?t=382178';
+      const FIRERED_LINK_TEXT = 'Pokémon Unbound 公式スレッド（PokéCommunity）';
+      const FIRERED_ROM_MESSAGE = 'このファイルは『ポケットモンスター ファイアレッド』のROM（16MB）のようです。このパッチは英語版 Pokémon Unbound のROM専用です。先に公式スレッドから本家 Unbound のパッチをファイアレッドに当てて、英語版 Unbound のROM（32MB）を用意してから、このページでもう一度当ててください。';
+      const UNSUPPORTED_ROM_MESSAGE = '対応していないROMです。英語版 Pokémon Unbound のROM（32MB）を選んでください。';
+
+      const romInput = document.getElementById('rom-input');
+      const fileMeta = document.getElementById('file-meta');
+      const patchBtn = document.getElementById('patch-btn');
+      const statusBox = document.getElementById('status-box');
+
+      let loadedPatch = null;
+      let expectedSourceCrc32 = null;
+      let patchReady = false;
+      let patchLoadFailed = false;
+      let selectedFile = null;
+      let selectedRomValid = false;
+      let isInspecting = false;
+      let selectionToken = 0;
+
+      function setStatus(kind, message) {
+        statusBox.className = 'status ' + kind;
+        statusBox.textContent = message;
+      }
+
+      function clearStatus() {
+        statusBox.className = 'status';
+        statusBox.textContent = '';
+      }
+
+      function readExpectedSourceCrc32(buffer) {
+        if (!buffer || buffer.byteLength < 12) {
+          throw new Error('Invalid BPS patch footer');
+        }
+        const footerView = new DataView(buffer, buffer.byteLength - 12, 12);
+        return footerView.getUint32(0, true);
+      }
+
+      function showWrongRomStatus(size) {
+        if (size === FIRERED_ROM_SIZE) {
+          statusBox.className = 'status err';
+          statusBox.textContent = '';
+          const textEl = document.createElement('div');
+          textEl.textContent = FIRERED_ROM_MESSAGE;
+          const linkWrap = document.createElement('div');
+          linkWrap.className = 'status-link-wrap';
+          const link = document.createElement('a');
+          link.href = FIRERED_URL;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = FIRERED_LINK_TEXT;
+          linkWrap.appendChild(link);
+          statusBox.appendChild(textEl);
+          statusBox.appendChild(linkWrap);
+          return;
+        }
+        setStatus('err', UNSUPPORTED_ROM_MESSAGE);
+      }
+
+      function updateButtonState() {
+        if (!patchReady) {
+          patchBtn.disabled = true;
+          return;
+        }
+        patchBtn.textContent = '日本語パッチを適用して保存する';
+        patchBtn.disabled = !selectedFile || isInspecting || !selectedRomValid;
+      }
+
+      async function inspectSelectedFile(file, token) {
+        if (!file || !patchReady || expectedSourceCrc32 === null) {
+          return;
+        }
+        isInspecting = true;
+        selectedRomValid = false;
+        updateButtonState();
+        setStatus('info', 'ブラウザ内でROMを確認しています…');
+
+        try {
+          const romBuffer = await file.arrayBuffer();
+          if (token !== selectionToken) {
+            return;
+          }
+          const romCrc32 = HashCalculator.crc32(romBuffer);
+          if (romCrc32 === expectedSourceCrc32) {
+            selectedRomValid = true;
+            clearStatus();
+          } else {
+            selectedRomValid = false;
+            showWrongRomStatus(file.size);
+          }
+        } catch (err) {
+          if (token !== selectionToken) {
+            return;
+          }
+          selectedRomValid = false;
+          setStatus('err', 'ROMファイルの読み込みに失敗しました：' + (err && err.message ? err.message : String(err)));
+        } finally {
+          if (token === selectionToken) {
+            isInspecting = false;
+            updateButtonState();
+          }
+        }
+      }
+
+      async function loadPatch() {
+        try {
+          const response = await fetch(PATCH_URL, { cache: 'no-cache' });
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+          const buffer = await response.arrayBuffer();
+          expectedSourceCrc32 = readExpectedSourceCrc32(buffer);
+          const patchFile = new BinFile(buffer);
+          loadedPatch = BPS.fromFile(patchFile);
+          patchReady = true;
+          updateButtonState();
+          if (selectedFile) {
+            await inspectSelectedFile(selectedFile, selectionToken);
+          }
+        } catch (err) {
+          patchReady = false;
+          patchLoadFailed = true;
+          patchBtn.disabled = true;
+          patchBtn.textContent = 'パッチの読み込みに失敗しました';
+          setStatus('err', 'パッチファイル（unbound-ja-0.7.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
+        }
+      }
+
+      romInput.addEventListener('change', function () {
+        selectionToken += 1;
+        const token = selectionToken;
+        selectedRomValid = false;
+        isInspecting = false;
+        selectedFile = romInput.files && romInput.files[0] ? romInput.files[0] : null;
+        if (selectedFile) {
+          const mb = (selectedFile.size / (1024 * 1024)).toFixed(2);
+          fileMeta.textContent = '選択中：' + selectedFile.name + '（' + selectedFile.size.toLocaleString() + ' バイト / ' + mb + ' MB）';
+          if (!patchLoadFailed) {
+            clearStatus();
+          }
+          updateButtonState();
+          if (patchReady) {
+            inspectSelectedFile(selectedFile, token);
+          }
+        } else {
+          fileMeta.textContent = 'ファイル未選択（対象：英語版 Pokémon Unbound 32MB / .gba）';
+          if (!patchLoadFailed) {
+            clearStatus();
+          }
+          updateButtonState();
+        }
+      });
+
+      patchBtn.addEventListener('click', async function () {
+        if (!patchReady || !loadedPatch || !selectedFile || !selectedRomValid || isInspecting) {
+          return;
+        }
+        patchBtn.disabled = true;
+        setStatus('info', 'ブラウザ内でROMを照合・パッチ適用しています…');
+
+        try {
+          const romBuffer = await selectedFile.arrayBuffer();
+          const romCrc32 = HashCalculator.crc32(romBuffer);
+          if (romCrc32 !== expectedSourceCrc32) {
+            selectedRomValid = false;
+            showWrongRomStatus(selectedFile.size);
+            updateButtonState();
+            return;
+          }
+
+          const romFile = new BinFile(romBuffer);
+          if (!loadedPatch.validateSource(romFile)) {
+            selectedRomValid = false;
+            showWrongRomStatus(selectedFile.size);
+            updateButtonState();
+            return;
+          }
+
+          const patchedFile = loadedPatch.apply(romFile, true);
+          const blob = new Blob([patchedFile._u8array], { type: 'application/octet-stream' });
+          const url = URL.createObjectURL(blob);
+
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = OUTPUT_FILENAME;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+
+          setStatus('ok', '完了しました！ ' + OUTPUT_FILENAME + ' のダウンロードを開始しました。\nダウンロードしたファイル名が .gba.txt になったら、ファイルアプリで .txt を消してください。');
+        } catch (err) {
+          const msg = err && err.message ? err.message : String(err);
+          if (msg.indexOf('Source ROM checksum mismatch') !== -1) {
+            selectedRomValid = false;
+            showWrongRomStatus(selectedFile.size);
+          } else {
+            setStatus('err', 'パッチ適用中にエラーが発生しました：' + msg);
+          }
+        } finally {
+          updateButtonState();
+        }
+      });
+
+      loadPatch();
+    })();
+  </script>
+</body>
+</html>
