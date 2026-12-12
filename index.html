@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pokémon Unbound 日本語化パッチ（0.8.4）Webパッチャー</title>
+  <title>Pokémon Unbound 日本語化パッチ（0.8.5）Webパッチャー</title>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -189,7 +189,7 @@
 <body>
   <main class="container">
     <header>
-      <h1>Pokémon Unbound 日本語化パッチ（0.8.4）</h1>
+      <h1>Pokémon Unbound 日本語化パッチ（0.8.5）</h1>
       <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー</p>
     </header>
 
@@ -216,7 +216,7 @@
     <section class="card">
       <h2>対象ROM・パッチ情報</h2>
       <ul>
-        <li>パッチ：<code>unbound-ja-0.8.4.bps</code>（0.8.4）</li>
+        <li>パッチ：<code>unbound-ja-0.8.5.bps</code>（0.8.5）</li>
         <li>出力ファイル名：<code>unbound-ja.gba</code></li>
         <li>対象ROM：英語版 Pokémon Unbound（33,554,432 バイト / 32MB）</li>
         <li>日本語版ファイアレッドのROMには当てられません。</li>
@@ -241,7 +241,7 @@
   <script src="./lib/rom-patcher-js/RomPatcher.format.bps.js"></script>
   <script>
     (function () {
-      const PATCH_URL = './unbound-ja-0.8.4.bps';
+      const PATCH_URL = './unbound-ja-0.8.5.bps';
       const OUTPUT_FILENAME = 'unbound-ja.gba';
       const FIRERED_ROM_SIZE = 16777216;
       const FIRERED_URL = 'https://www.pokecommunity.com/showthread.php?t=382178';
@@ -367,7 +367,7 @@
           patchLoadFailed = true;
           patchBtn.disabled = true;
           patchBtn.textContent = 'パッチの読み込みに失敗しました';
-          setStatus('err', 'パッチファイル（unbound-ja-0.8.4.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
+          setStatus('err', 'パッチファイル（unbound-ja-0.8.5.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
         }
       }
 
