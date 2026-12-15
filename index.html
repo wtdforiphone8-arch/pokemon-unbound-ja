@@ -136,6 +136,17 @@
       color: var(--err-text);
       font-weight: 600;
     }
+    .drop-zone {
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .drop-zone.dragover {
+      background: #eef3ff;
+      outline: 2px dashed #3b6fe0;
+      outline-offset: -2px;
+    }
+
     .status a {
       color: inherit;
       text-decoration: underline;
@@ -211,6 +222,20 @@
       <p class="iphone-note">
         ※ iPhone をお使いの方へ：ダウンロードしたファイル名が <code>.gba.txt</code> になったら、ファイルアプリで <code>.txt</code> を消してください。
       </p>
+    </section>
+
+    <section class="card" id="version-check">
+      <h2>版チェック（任意）</h2>
+      <p>
+        手元のROMがどの日本語化パッチ版か、最新かどうかを確認できます。
+        ファイルは<strong>ブラウザ内だけで読み取り</strong>、アップロードされません。ROMにもセーブにも触れません。
+      </p>
+      <label class="step-label" for="version-check-input">確認したい .gba ファイルを選ぶ（ドラッグ＆ドロップも可）</label>
+      <div class="file-input-wrap drop-zone" id="version-drop-zone">
+        <input id="version-check-input" type="file" accept=".gba,application/octet-stream">
+        <div id="version-check-meta" class="file-meta">ファイル未選択（対象：パッチ適用済みROM 32MB / .gba）</div>
+      </div>
+      <div id="version-check-result" class="status" role="status" aria-live="polite"></div>
     </section>
 
     <section class="card">
@@ -453,6 +478,94 @@
       });
 
       loadPatch();
+    })();
+  </script>
+  <script>
+    // 版チェック: 選んだ .gba をブラウザ内で SHA-256 計算し、既知の適用済みROM一覧と照合する。
+    // 新しい版を追加するときは VERSIONS の先頭へ1行（{ version, sha256 }）を足すだけ。
+    // 配列の先頭が最新版。ハッシュは各版BPSを原版ROMへ適用して実測した値。
+    (function () {
+      const VERSIONS = [
+        { version: '0.8.8', sha256: 'f153e3a8425c8cdbdef9f39c25c8eaa3d9b92ec72cc6967bdf228552991c6474' },
+        { version: '0.8.7.1', sha256: '0f62222f3101b5ab430efecf13ce313b457be2e5dadf24706ac59cfdb6a7478b' },
+        { version: '0.8.7', sha256: '03c2fd164af6c17e22a9924c9df58096245778d37200db02df8850b0e8f5b576' },
+        { version: '0.8.6', sha256: '6ed4cfcf4bb20888f8f769a8b042625a29a1d2b26f8e7d4a8317d6a33868be6e' },
+        { version: '0.8.5.1', sha256: 'a04dfeca2150287950b84097a4cb218fd142314855e1122e21b56f609806f8b5' },
+        { version: '0.8.5', sha256: 'd775afa24da2d47e142771ff3090b0ab256f4ff196305918fba55a5fd12fa4b6' },
+        { version: '0.8.4', sha256: 'f09899fa463585307ad361109ca10e584b5679efe1cc1e7f93c83c978241c5e7' },
+      ];
+      const LATEST_VERSION = VERSIONS[0].version;
+
+      const input = document.getElementById('version-check-input');
+      const meta = document.getElementById('version-check-meta');
+      const result = document.getElementById('version-check-result');
+      const zone = document.getElementById('version-drop-zone');
+
+      function identifyByHash(hex) {
+        const hit = VERSIONS.find(function (v) { return v.sha256 === hex; });
+        if (hit && hit.version === LATEST_VERSION) {
+          return { kind: 'ok', version: hit.version, latest: true,
+            text: 'これは日本語化パッチ ' + hit.version + ' です。最新版です。' };
+        }
+        if (hit) {
+          return { kind: 'info', version: hit.version, latest: false,
+            text: 'これは日本語化パッチ ' + hit.version + ' です。最新は ' + LATEST_VERSION +
+              ' です。同じファイル名（unbound-ja.gba）で差し替えれば、セーブを引き継いで更新できます。' };
+        }
+        return { kind: 'err', version: null, latest: false,
+          text: '一覧にはない版か、原版ROM（英語版・パッチ未適用）の可能性があります。' };
+      }
+
+      async function sha256Hex(buffer) {
+        const digest = await crypto.subtle.digest('SHA-256', buffer);
+        return Array.from(new Uint8Array(digest)).map(function (b) {
+          return b.toString(16).padStart(2, '0');
+        }).join('');
+      }
+
+      async function identifyFile(file) {
+        const buffer = await file.arrayBuffer();
+        const hex = await sha256Hex(buffer);
+        return identifyByHash(hex);
+      }
+
+      async function handleFile(file) {
+        if (!file) return;
+        meta.textContent = file.name + '（' + file.size.toLocaleString() + ' バイト）— 計算中…';
+        result.className = 'status';
+        result.textContent = '';
+        try {
+          const r = await identifyFile(file);
+          result.className = 'status ' + r.kind;
+          result.textContent = r.text;
+          meta.textContent = file.name + '（' + file.size.toLocaleString() + ' バイト）';
+        } catch (e) {
+          result.className = 'status err';
+          result.textContent = '版チェックに失敗しました。対応ブラウザでお試しください。';
+        }
+      }
+
+      input.addEventListener('change', function () {
+        handleFile(input.files && input.files[0]);
+      });
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add('dragover'); });
+      });
+      ['dragleave', 'drop'].forEach(function (ev) {
+        zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.remove('dragover'); });
+      });
+      zone.addEventListener('drop', function (e) {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        handleFile(f);
+      });
+
+      // サポート・検証用に照合ロジックを公開（UIの表示とは無関係）
+      window.ubVersionCheck = {
+        VERSIONS: VERSIONS,
+        LATEST_VERSION: LATEST_VERSION,
+        identifyByHash: identifyByHash,
+        identifyFile: identifyFile,
+      };
     })();
   </script>
 </body>
