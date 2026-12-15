@@ -6,6 +6,11 @@
 
 ※ここで配布しているのはパッチファイル（`.bps`）と Web パッチャーだけです。ゲーム ROM 本体は含まれていません。
 
+- **すぐパッチを当てる（Webパッチャー）**：https://wtdforiphone8-arch.github.io/pokemon-unbound-ja/
+- **最新の変更点・既知の未対応（Releases）**：https://github.com/wtdforiphone8-arch/pokemon-unbound-ja/releases/latest
+- **誤字・不具合の報告（アカウント不要）**：https://tally.so/r/6Ddo1O
+- **更新のお知らせ（X）**：https://x.com/yonayona_rom
+
 ## 当て先 ROM（必須）
 
 このパッチは **英語版 Pokémon Unbound（32MB）** の ROM 専用です。無印ファイアレッドなどの別 ROM には使えません。**日本語版ファイアレッドのROMには当てられません。**
