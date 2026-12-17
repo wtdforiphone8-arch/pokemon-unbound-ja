@@ -195,6 +195,14 @@
     footer a:hover {
       text-decoration: underline;
     }
+  
+    .bug-list { list-style: none; padding: 0; margin: 0 0 6px; }
+    .bug-list li { padding: 7px 0; border-bottom: 1px solid var(--border); }
+    .bug-list li:last-child { border-bottom: none; }
+    .bug-tag { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; color: #ffffff; margin-right: 8px; white-space: nowrap; }
+    .bug-tag.working { background: #c26d1e; }
+    .bug-tag.fixed { background: #3d7a44; }
+    .bug-ver { color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
 <body>
@@ -247,9 +255,36 @@
         <li>日本語版ファイアレッドのROMには当てられません。</li>
         <li>元ROM MD5：<code>9cad8e771940e7f7094d13911552cef0</code></li>
         <li>元ROM SHA-256：<code>7aa25bbf568f7cfcf6ee1cf2e9e6ff637350b3d0705c2375cabb6baa7d9739f7</code></li>
-        <li>既知の未対応：かんたん会話は英語のままです。技の詳細ラベルが並ぶ画面は表示の確認がまだ取れていません。スタッフロールの一部で単語の途中で改行してしまうところと、ポケモンセンターの定型文の時間帯ごとの言い分けも残っています。誤字や不具合を見つけたら、報告フォーム（<a href="https://tally.so/r/6Ddo1O">tally.so/r/6Ddo1O</a>、アカウント不要）から教えてください。</li>
+        <li>既知の未対応と不具合の対応状況は、下の「不具合の対応状況」にまとめています。</li>
       </ul>
     </section>
+
+    <section class="card" id="bugs">
+      <h2>不具合の対応状況</h2>
+      <p>報告のあった不具合と対応状況です（最終更新：2026年12月17日）。同じ症状が起きた時は、報告の前にここを確認してみてください。</p>
+      <h3>対応中</h3>
+      <ul class="bug-list">
+        <li><span class="bug-tag working">修正版を準備中</span>ダイマックス・キョダイマックス技を使うと止まる <span class="bug-ver">（起きる版：0.8.8 / 0.8.8.1）</span><br>※修正版が出るまで、ダイマックス技は使わないでください。</li>
+        <li><span class="bug-tag working">修理中</span>一部のイベントが進まなくなる（クリスタルピーク3Fほか） <span class="bug-ver">（起きる版：0.8.7 以降）</span></li>
+      </ul>
+      <h3>既知の未対応</h3>
+      <ul class="bug-list">
+        <li>かんたん会話が英語のまま</li>
+        <li>技の詳細ラベルが並ぶ画面は、表示の確認がまだ取れていません</li>
+        <li>スタッフロールの一部で、単語の途中で改行してしまうところがあります</li>
+        <li>ポケモンセンターの定型文に、時間帯ごとの言い分けがありません</li>
+      </ul>
+      <h3>修正済み（最近のもの）</h3>
+      <ul class="bug-list">
+        <li><span class="bug-tag fixed">修正済み</span>育て屋でポケモンを引き取るとフリーズする <span class="bug-ver">（v0.8.8.1 で修正）</span></li>
+        <li><span class="bug-tag fixed">修正済み</span>戦闘中のレベルアップで、技を忘れる画面がフリーズする <span class="bug-ver">（v0.8.7.1 で修正）</span></li>
+        <li><span class="bug-tag fixed">修正済み</span>わざマシンケースで技名が文字化けする <span class="bug-ver">（v0.8.7.1 以降で修正）</span></li>
+        <li><span class="bug-tag fixed">修正済み</span>手持ちの「つよさをみる」を開くと真っ暗になる <span class="bug-ver">（v0.8.7 で修正）</span></li>
+        <li><span class="bug-tag fixed">修正済み</span>サンダーキャップマウンテンで岩を押すとフリーズする <span class="bug-ver">（v0.8.5.1 で修正）</span></li>
+      </ul>
+      <p>載っていない不具合は、<a href="https://tally.so/r/6Ddo1O" target="_blank" rel="noopener noreferrer">報告フォーム</a>（アカウント不要）から教えてください。</p>
+    </section>
+
 
     <footer>
       <p>
