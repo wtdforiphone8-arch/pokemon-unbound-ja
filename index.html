@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pokémon Unbound 日本語化パッチ（0.8.10）Webパッチャー</title>
+  <title>Pokémon Unbound 日本語化パッチ（0.8.11）Webパッチャー</title>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -208,8 +208,8 @@
 <body>
   <main class="container">
     <header>
-      <h1>Pokémon Unbound 日本語化パッチ（0.8.10）</h1>
-      <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー（0.8.10 / 2026年12月19日更新）</p>
+      <h1>Pokémon Unbound 日本語化パッチ（0.8.11）</h1>
+      <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー（0.8.11 / 2026年12月19日更新）</p>
     </header>
 
     <section class="card">
@@ -249,7 +249,7 @@
     <section class="card">
       <h2>対象ROM・パッチ情報</h2>
       <ul>
-        <li>パッチ：<code>unbound-ja-0.8.10.bps</code>（0.8.10）</li>
+        <li>パッチ：<code>unbound-ja-0.8.11.bps</code>（0.8.11）</li>
         <li>出力ファイル名：<code>unbound-ja.gba</code></li>
         <li>対象ROM：英語版 Pokémon Unbound（33,554,432 バイト / 32MB）</li>
         <li>日本語版ファイアレッドのROMには当てられません。</li>
@@ -261,7 +261,7 @@
 
     <section class="card" id="bugs">
       <h2>不具合の対応状況</h2>
-      <p>今の版は 0.8.10 です。同じ症状が起きた時は、報告の前にここを確認してみてください。</p>
+      <p>今の版は 0.8.11 です。同じ症状が起きた時は、報告の前にここを確認してみてください。</p>
       <h3>直し中</h3>
       <ul class="bug-list">
         <li>一部の台詞が英語のまま</li>
@@ -272,10 +272,11 @@
       </ul>
       <h3>次の版で直る</h3>
       <ul class="bug-list">
-        <li>現在はありません</li>
+        <li>会話文の改行位置の調整</li>
       </ul>
       <h3>直った</h3>
       <ul class="bug-list">
+        <li>技・道具・ミッションなどの説明文の改行位置（185件）</li>
         <li>KBT地下トンネルに入る／移動するとフリーズする（音割れ・別マップへ飛ばされる症状も）</li>
         <li>四天王との戦いで台詞が文字化けする</li>
         <li>スタッフロールで見出しと名前の文字が重なる</li>
@@ -314,7 +315,7 @@
   <script src="./lib/rom-patcher-js/RomPatcher.format.bps.js"></script>
   <script>
     (function () {
-      const PATCH_URL = './unbound-ja-0.8.10.bps';
+      const PATCH_URL = './unbound-ja-0.8.11.bps';
       const OUTPUT_FILENAME = 'unbound-ja.gba';
       const FIRERED_ROM_SIZE = 16777216;
       const FIRERED_URL = 'https://www.pokecommunity.com/showthread.php?t=382178';
@@ -440,7 +441,7 @@
           patchLoadFailed = true;
           patchBtn.disabled = true;
           patchBtn.textContent = 'パッチの読み込みに失敗しました';
-          setStatus('err', 'パッチファイル（unbound-ja-0.8.10.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
+          setStatus('err', 'パッチファイル（unbound-ja-0.8.11.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
         }
       }
 
@@ -529,6 +530,7 @@
     // 配列の先頭が最新版。ハッシュは各版BPSを原版ROMへ適用して実測した値。
     (function () {
       const VERSIONS = [
+        { version: '0.8.11', sha256: '5728f8e45609d53f2121ffdbe06af6b506700405bbce75a24929af5b18333173' },
         { version: '0.8.10', sha256: '819f96a56b0d35802cc26ce74d5317b639ab5f6744f6c07aae065bf3d003fe4b' },
         { version: '0.8.9', sha256: 'a01f864a80d89b4d4d03791dd49d0b0e7433c09c9195362388fc72fd0a3306a6' },
         { version: '0.8.8.1', sha256: '36b575f10584ec9321bfdbcb2c649a8e8ab87b08628c368489a222f1a05695ac' },
