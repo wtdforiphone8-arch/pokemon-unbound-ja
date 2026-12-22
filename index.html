@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pokémon Unbound 日本語化パッチ（0.8.14）Webパッチャー</title>
+  <title>Pokémon Unbound 日本語化パッチ（0.8.15）Webパッチャー</title>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -208,8 +208,8 @@
 <body>
   <main class="container">
     <header>
-      <h1>Pokémon Unbound 日本語化パッチ（0.8.14）</h1>
-      <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー（0.8.14 / 2026年12月22日更新）</p>
+      <h1>Pokémon Unbound 日本語化パッチ（0.8.15）</h1>
+      <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー（0.8.15 / 2026年12月23日更新）</p>
     </header>
 
     <section class="card">
@@ -249,7 +249,7 @@
     <section class="card">
       <h2>対象ROM・パッチ情報</h2>
       <ul>
-        <li>パッチ：<code>unbound-ja-0.8.14.bps</code>（0.8.14）</li>
+        <li>パッチ：<code>unbound-ja-0.8.15.bps</code>（0.8.15）</li>
         <li>出力ファイル名：<code>unbound-ja.gba</code></li>
         <li>対象ROM：英語版 Pokémon Unbound（33,554,432 バイト / 32MB）</li>
         <li>日本語版ファイアレッドのROMには当てられません。</li>
@@ -261,12 +261,11 @@
 
     <section class="card" id="bugs">
       <h2>不具合の対応状況</h2>
-      <p>今の版は 0.8.14 です。同じ症状が起きた時は、報告の前にここを確認してみてください。</p>
+      <p>今の版は 0.8.15 です。同じ症状が起きた時は、報告の前にここを確認してみてください。</p>
       <h3>直し中</h3>
       <ul class="bug-list">
         <li>一部の台詞が英語のまま</li>
-        <li>「つよさをみる」画面で固まるという報告（確認中）</li>
-        <li>トレーナー名鑑で図鑑説明や特性が文字化けするという報告（確認中）</li>
+        <li>トレーナーカードや設定画面の一部表示（「Money」「Light」「Dark」）が英語のまま</li>
         <li>かんたん会話が英語のまま</li>
         <li>技の詳細ラベルが並ぶ画面は、表示の確認がまだ</li>
         <li>スタッフロールの一部で、単語の途中で改行する</li>
@@ -274,6 +273,13 @@
       </ul>
       <h3>直った</h3>
       <ul class="bug-list">
+        <li>トレーナー名鑑で地名が文字化けする</li>
+        <li>英語表示に戻ってしまっていた文（64件）</li>
+        <li>状態異常のバッジが英語の略号で表示される</li>
+        <li>お金の表示の記号が「¥」になっていない</li>
+        <li>会話文の行頭の空白や、単語の途中で改行される表示（185件）</li>
+        <li>ダイマックスの変身場面で、メッセージが文字化けする</li>
+        <li>New Game+の説明文に英語が残っている</li>
         <li>図鑑ナビのハント画面で、技名と特性名が「9」の並びで表示される</li>
         <li>英語のまま残っていた文（416件）</li>
         <li>送り出し文が前の文とつながってしまう問題、メテノの特性まわりの文</li>
@@ -321,7 +327,7 @@
   <script src="./lib/rom-patcher-js/RomPatcher.format.bps.js"></script>
   <script>
     (function () {
-      const PATCH_URL = './unbound-ja-0.8.14.bps';
+      const PATCH_URL = './unbound-ja-0.8.15.bps';
       const OUTPUT_FILENAME = 'unbound-ja.gba';
       const FIRERED_ROM_SIZE = 16777216;
       const FIRERED_URL = 'https://www.pokecommunity.com/showthread.php?t=382178';
@@ -447,7 +453,7 @@
           patchLoadFailed = true;
           patchBtn.disabled = true;
           patchBtn.textContent = 'パッチの読み込みに失敗しました';
-          setStatus('err', 'パッチファイル（unbound-ja-0.8.14.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
+          setStatus('err', 'パッチファイル（unbound-ja-0.8.15.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
         }
       }
 
@@ -536,6 +542,7 @@
     // 配列の先頭が最新版。ハッシュは各版BPSを原版ROMへ適用して実測した値。
     (function () {
       const VERSIONS = [
+        { version: '0.8.15', sha256: 'a075cac64709a4c512064de7d500a2005aec1cfe11b523c3e29c269b6eb2de80' },
         { version: '0.8.14', sha256: 'b5c9f83ebf04b3a806572e4d470ac32ac2f30e5523aa7c227c479986ca660051' },
         { version: '0.8.13', sha256: '5f625bfe4fda8b2eaa872affb444a0390b3e25963ab8d305479ebb6b153283f6' },
         { version: '0.8.12', sha256: 'd34e6c38b72b34046dc79bcf1a859b7ae9f32dfeb859ea277aeefd08f73384f3' },
