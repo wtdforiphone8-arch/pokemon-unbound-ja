@@ -54,6 +54,15 @@
     padding: 20px;
     margin-bottom: 16px;
   }
+  .notice {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+  }
+  .notice strong { color: var(--warn); }
   .dropzone {
     border: 2px dashed var(--border);
     border-radius: 12px;
@@ -172,10 +181,14 @@
     <p class="sub">クリスタル峰 5F でイベントが進まなくなった <code>.sav</code> を、フラグ・手持ちそのままに 2F（3Fハシゴ前）へ安全に巻き戻します。処理はすべてブラウザ内で完結し、外部へ送信されません。</p>
   </header>
 
+  <div class="notice">
+    <strong>レシラム・ゼクロム戦が始まらない人へ：</strong>まず日本語版を <strong>0.8.16.1 以降</strong> に更新してください（ROM側の不具合は 0.8.16.1 で修正済みです）。このツールは、セーブデータが特定の状態で止まっている人専用です。
+  </div>
+
   <div class="card">
     <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="セーブファイルを選択またはドロップ">
       <strong>ここに <code>.sav</code> ファイルをドロップ（またはクリックして選択）</strong>
-      <span>対応サイズ: 128KB (131,072 バイト) / Pokémon Unbound v2.1.1.1・日本語版 v0.8.12</span>
+      <span>対応サイズ: 128KB (131,072 バイト) / Pokémon Unbound v2.1.1.1・日本語版 v0.8.17</span>
       <input id="fileInput" type="file" accept=".sav,application/octet-stream">
     </div>
   </div>
