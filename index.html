@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ポケモンアンバウンド（Pokémon Unbound）日本語化パッチ（0.8.16）Webパッチャー</title>
+  <title>ポケモンアンバウンド（Pokémon Unbound）日本語化パッチ（0.8.16.1）Webパッチャー</title>
   <meta name="description" content="ポケモンアンバウンド（Pokémon Unbound）の非公式日本語化パッチです。ブラウザでそのまま当てられるWebパッチャーで、日本語版ファイアレッド（Rev 1）と英語版Unboundの両方に対応しています。">
   <style>
     :root {
@@ -209,8 +209,8 @@
 <body>
   <main class="container">
     <header>
-      <h1>ポケモンアンバウンド（Pokémon Unbound）日本語化パッチ（0.8.16）</h1>
-      <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー（0.8.16 / 2026年12月23日更新・英語版 Unbound / 日本語版ファイアレッド Rev 1 両対応）</p>
+      <h1>ポケモンアンバウンド（Pokémon Unbound）日本語化パッチ（0.8.16.1）</h1>
+      <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー（0.8.16.1 / 2026年12月23日更新・英語版 Unbound / 日本語版ファイアレッド Rev 1 両対応）</p>
     </header>
 
     <section class="card">
@@ -250,7 +250,7 @@
     <section class="card">
       <h2>対象ROM・パッチ情報</h2>
       <ul>
-        <li>パッチ：<code>unbound-ja-0.8.16.bps</code>（英語版 Unbound 用）／<code>unbound-ja-0.8.16.xdelta</code>（日本語版ファイアレッド Rev 1 用）</li>
+        <li>パッチ：<code>unbound-ja-0.8.16.1.bps</code>（英語版 Unbound 用）／<code>unbound-ja-0.8.16.1.xdelta</code>（日本語版ファイアレッド Rev 1 用）</li>
         <li>出力ファイル名：<code>unbound-ja.gba</code></li>
         <li>対象ROM（英語版）：英語版 Pokémon Unbound（33,554,432 バイト / 32MB）</li>
         <li>対象ROM（日本語版）：日本語版『ポケットモンスター ファイアレッド』Rev 1（16,777,216 バイト / 16MB）。Rev 0 など他の版には当てられません。</li>
@@ -263,7 +263,7 @@
 
     <section class="card" id="bugs">
       <h2>不具合の対応状況</h2>
-      <p>今の版は 0.8.16 です。同じ症状が起きた時は、報告の前にここを確認してみてください。</p>
+      <p>今の版は 0.8.16.1 です。同じ症状が起きた時は、報告の前にここを確認してみてください。</p>
       <h3>直し中</h3>
       <ul class="bug-list">
         <li>一部の台詞が英語のまま</li>
@@ -275,6 +275,7 @@
       </ul>
       <h3>直った</h3>
       <ul class="bug-list">
+        <li>クリスタル峰3Fのイベントが途中で終わり、レシラム・ゼクロム戦が始まらない不具合（0.8.14〜0.8.16で発生）</li>
         <li>日本語版ファイアレッド（Rev 1）のROMから直接パッチを当てられるようになった（Webパッチャー・xdelta両対応）</li>
         <li>英語のまま残っていた文の回収（レベルアップ時の「さいだいHP」、全滅時メッセージ、PCまわりの文、クレータータウンジムのバトル中メッセージ）</li>
         <li>ジムリーダーの名前表記の統一（「ヴェガ」「ガラヴァン」「ミルスクル」「ビッグ・モー」）</li>
@@ -339,19 +340,19 @@
     (function () {
       'use strict';
       /*
-       * 双ルート対応パッチャー (0.8.16):
-       *  - 英語版 Pokémon Unbound (32MB) → BPS (unbound-ja-0.8.16.bps)
-       *  - 日本語版 ファイアレッド Rev 1 (16MB) → xdelta (unbound-ja-0.8.16.xdelta)
+       * 双ルート対応パッチャー (0.8.16.1):
+       *  - 英語版 Pokémon Unbound (32MB) → BPS (unbound-ja-0.8.16.1.bps)
+       *  - 日本語版 ファイアレッド Rev 1 (16MB) → xdelta (unbound-ja-0.8.16.1.xdelta)
        * ROM の判別は SHA-256 で行う (crypto.subtle が無い環境では CRC32 で代替)。
        * xdelta パッチ (約16.5MB) は日本語版ROMが選ばれた時だけ遅延読み込みする。
        */
-      var BPS_URL = './unbound-ja-0.8.16.bps';
-      var XDELTA_URL = './unbound-ja-0.8.16.xdelta';
+      var BPS_URL = './unbound-ja-0.8.16.1.bps';
+      var XDELTA_URL = './unbound-ja-0.8.16.1.xdelta';
       var OUTPUT_FILENAME = 'unbound-ja.gba';
       var EN_SOURCE_SHA256 = '7aa25bbf568f7cfcf6ee1cf2e9e6ff637350b3d0705c2375cabb6baa7d9739f7';
       var JP_SOURCE_SHA256 = 'cec5fc4dbe38cd8026bd6664a1a041d9dc91e8d4249bab04e7bde70c3cdf4e06';
       var JP_SOURCE_CRC32 = 0xbb640df7;
-      var EXPECTED_OUTPUT_SHA256 = 'f36a18d664b558102defa9ed4137a12928c1b5df21c36e85a881aa37315b1284';
+      var EXPECTED_OUTPUT_SHA256 = '5c66d15b7b3506c98339f4fcd86bb3f08601e0628544fc8baab706e6136c9f1d';
       var FIRERED_ROM_SIZE = 16777216;
       var FIRERED_URL = 'https://www.pokecommunity.com/showthread.php?t=382178';
       var FIRERED_LINK_TEXT = 'Pokémon Unbound 公式スレッド（PokéCommunity）';
@@ -461,7 +462,7 @@
           xdeltaLoading = false;
           xdeltaLoadFailed = true;
           updateButtonState();
-          setStatus('err', '日本語版用パッチファイル（unbound-ja-0.8.16.xdelta）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
+          setStatus('err', '日本語版用パッチファイル（unbound-ja-0.8.16.1.xdelta）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
         });
       }
 
@@ -529,7 +530,7 @@
           bpsLoadFailed = true;
           updateButtonState();
           if (selectedRoute !== 'xdelta') {
-            setStatus('err', 'パッチファイル（unbound-ja-0.8.16.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
+            setStatus('err', 'パッチファイル（unbound-ja-0.8.16.1.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
           }
         });
       }
@@ -626,6 +627,7 @@
     // 配列の先頭が最新版。ハッシュは各版パッチを原版ROMへ適用して実測した値。
     (function () {
       const VERSIONS = [
+        { version: '0.8.16.1', sha256: '5c66d15b7b3506c98339f4fcd86bb3f08601e0628544fc8baab706e6136c9f1d' },
         { version: '0.8.16', sha256: 'f36a18d664b558102defa9ed4137a12928c1b5df21c36e85a881aa37315b1284' },
         { version: '0.8.15.1', sha256: 'c174fd9cc62aebf26e0aa85a0a970ea3fef759f9ff6492e436268444a0f50720' },
         { version: '0.8.15', sha256: 'a075cac64709a4c512064de7d500a2005aec1cfe11b523c3e29c269b6eb2de80' },
