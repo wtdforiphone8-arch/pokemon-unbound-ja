@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pokémon Unbound 日本語化パッチ（0.8.15.1）Webパッチャー</title>
+  <title>Pokémon Unbound 日本語化パッチ（0.8.16）Webパッチャー</title>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -208,8 +208,8 @@
 <body>
   <main class="container">
     <header>
-      <h1>Pokémon Unbound 日本語化パッチ（0.8.15.1）</h1>
-      <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー（0.8.15.1 / 2026年12月23日更新）</p>
+      <h1>Pokémon Unbound 日本語化パッチ（0.8.16）</h1>
+      <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー（0.8.16 / 2026年12月23日更新・英語版 Unbound / 日本語版ファイアレッド Rev 1 両対応）</p>
     </header>
 
     <section class="card">
@@ -217,10 +217,10 @@
         選んだROMファイルは<strong>すべてブラウザ内で処理されます</strong>。どこにもアップロードされません。
       </div>
 
-      <label class="step-label" for="rom-input">1. 英語版 Pokémon Unbound（32MB）のROMを選ぶ</label>
+      <label class="step-label" for="rom-input">1. 英語版 Pokémon Unbound（32MB）か、日本語版ファイアレッド Rev 1（16MB）のROMを選ぶ</label>
       <div class="file-input-wrap">
         <input id="rom-input" type="file" accept=".gba,application/octet-stream">
-        <div id="file-meta" class="file-meta">ファイル未選択（対象：英語版 Pokémon Unbound 32MB / .gba）</div>
+        <div id="file-meta" class="file-meta">ファイル未選択（対象：英語版 Pokémon Unbound 32MB / 日本語版ファイアレッド Rev 1 16MB）</div>
       </div>
 
       <button id="patch-btn" class="primary" type="button" disabled>パッチを読み込み中…</button>
@@ -249,19 +249,20 @@
     <section class="card">
       <h2>対象ROM・パッチ情報</h2>
       <ul>
-        <li>パッチ：<code>unbound-ja-0.8.15.1.bps</code>（0.8.15.1）</li>
+        <li>パッチ：<code>unbound-ja-0.8.16.bps</code>（英語版 Unbound 用）／<code>unbound-ja-0.8.16.xdelta</code>（日本語版ファイアレッド Rev 1 用）</li>
         <li>出力ファイル名：<code>unbound-ja.gba</code></li>
-        <li>対象ROM：英語版 Pokémon Unbound（33,554,432 バイト / 32MB）</li>
-        <li>日本語版ファイアレッドのROMには当てられません。</li>
-        <li>元ROM MD5：<code>9cad8e771940e7f7094d13911552cef0</code></li>
-        <li>元ROM SHA-256：<code>7aa25bbf568f7cfcf6ee1cf2e9e6ff637350b3d0705c2375cabb6baa7d9739f7</code></li>
+        <li>対象ROM（英語版）：英語版 Pokémon Unbound（33,554,432 バイト / 32MB）</li>
+        <li>対象ROM（日本語版）：日本語版『ポケットモンスター ファイアレッド』Rev 1（16,777,216 バイト / 16MB）。Rev 0 など他の版には当てられません。</li>
+        <li>元ROM MD5（英語版）：<code>9cad8e771940e7f7094d13911552cef0</code></li>
+        <li>元ROM SHA-256（英語版）：<code>7aa25bbf568f7cfcf6ee1cf2e9e6ff637350b3d0705c2375cabb6baa7d9739f7</code></li>
+        <li>元ROM SHA-256（日本語版 Rev 1）：<code>cec5fc4dbe38cd8026bd6664a1a041d9dc91e8d4249bab04e7bde70c3cdf4e06</code>（CRC32：<code>BB640DF7</code>）</li>
         <li>不具合の対応状況は、下の「不具合の対応状況」にまとめています。</li>
       </ul>
     </section>
 
     <section class="card" id="bugs">
       <h2>不具合の対応状況</h2>
-      <p>今の版は 0.8.15.1 です。同じ症状が起きた時は、報告の前にここを確認してみてください。</p>
+      <p>今の版は 0.8.16 です。同じ症状が起きた時は、報告の前にここを確認してみてください。</p>
       <h3>直し中</h3>
       <ul class="bug-list">
         <li>一部の台詞が英語のまま</li>
@@ -273,6 +274,10 @@
       </ul>
       <h3>直った</h3>
       <ul class="bug-list">
+        <li>日本語版ファイアレッド（Rev 1）のROMから直接パッチを当てられるようになった（Webパッチャー・xdelta両対応）</li>
+        <li>英語のまま残っていた文の回収（レベルアップ時の「さいだいHP」、全滅時メッセージ、PCまわりの文、クレータータウンジムのバトル中メッセージ）</li>
+        <li>ジムリーダーの名前表記の統一（「ヴェガ」「ガラヴァン」「ミルスクル」「ビッグ・モー」）</li>
+        <li>会話文・道しるべのレイアウト調整（3件：クレータータウンジムの案内・ヴェガの台詞、道しるべの3行表示）</li>
         <li>図鑑に未登録のポケモンを捕まえた時に開く図鑑画面で、表示が文字化け・フリーズする</li>
         <li>トレーナー名鑑で地名が文字化けする</li>
         <li>英語表示に戻ってしまっていた文（64件）</li>
@@ -318,7 +323,8 @@
         パッチ単体・詳しい手順：<a href="https://github.com/wtdforiphone8-arch/pokemon-unbound-ja" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a>
       </p>
       <p>
-        パッチ適用エンジン：<a href="./lib/rom-patcher-js/LICENSE">RomPatcher.js</a> (MIT License, Copyright (c) 2017-2024 Marc Robledo)
+        パッチ適用エンジン：<a href="./lib/rom-patcher-js/LICENSE">RomPatcher.js</a> (MIT License, Copyright (c) 2017-2024 Marc Robledo) ／
+        xdelta 復号：RomPatcher.format.xdelta.js（本プロジェクト作）＋ xz-decompress（xz-embedded: Public Domain / WASM ラッパー: MIT）
       </p>
     </footer>
   </main>
@@ -326,29 +332,48 @@
   <script src="./lib/rom-patcher-js/HashCalculator.js"></script>
   <script src="./lib/rom-patcher-js/BinFile.js"></script>
   <script src="./lib/rom-patcher-js/RomPatcher.format.bps.js"></script>
+  <script src="./lib/rom-patcher-js/RomPatcher.format.xdelta.js"></script>
+  <script src="./lib/xz-decompress/xz-decompress.js"></script>
   <script>
     (function () {
-      const PATCH_URL = './unbound-ja-0.8.15.1.bps';
-      const OUTPUT_FILENAME = 'unbound-ja.gba';
-      const FIRERED_ROM_SIZE = 16777216;
-      const FIRERED_URL = 'https://www.pokecommunity.com/showthread.php?t=382178';
-      const FIRERED_LINK_TEXT = 'Pokémon Unbound 公式スレッド（PokéCommunity）';
-      const FIRERED_ROM_MESSAGE = 'このファイルは『ポケットモンスター ファイアレッド』のROM（16MB）のようです。このパッチは英語版 Pokémon Unbound のROM専用です。先に公式スレッドから本家 Unbound のパッチをファイアレッドに当てて、英語版 Unbound のROM（32MB）を用意してから、このページでもう一度当ててください。';
-      const UNSUPPORTED_ROM_MESSAGE = '対応していないROMです。英語版 Pokémon Unbound のROM（32MB）を選んでください。';
+      'use strict';
+      /*
+       * 双ルート対応パッチャー (0.8.16):
+       *  - 英語版 Pokémon Unbound (32MB) → BPS (unbound-ja-0.8.16.bps)
+       *  - 日本語版 ファイアレッド Rev 1 (16MB) → xdelta (unbound-ja-0.8.16.xdelta)
+       * ROM の判別は SHA-256 で行う (crypto.subtle が無い環境では CRC32 で代替)。
+       * xdelta パッチ (約16.5MB) は日本語版ROMが選ばれた時だけ遅延読み込みする。
+       */
+      var BPS_URL = './unbound-ja-0.8.16.bps';
+      var XDELTA_URL = './unbound-ja-0.8.16.xdelta';
+      var OUTPUT_FILENAME = 'unbound-ja.gba';
+      var EN_SOURCE_SHA256 = '7aa25bbf568f7cfcf6ee1cf2e9e6ff637350b3d0705c2375cabb6baa7d9739f7';
+      var JP_SOURCE_SHA256 = 'cec5fc4dbe38cd8026bd6664a1a041d9dc91e8d4249bab04e7bde70c3cdf4e06';
+      var JP_SOURCE_CRC32 = 0xbb640df7;
+      var EXPECTED_OUTPUT_SHA256 = 'f36a18d664b558102defa9ed4137a12928c1b5df21c36e85a881aa37315b1284';
+      var FIRERED_ROM_SIZE = 16777216;
+      var FIRERED_URL = 'https://www.pokecommunity.com/showthread.php?t=382178';
+      var FIRERED_LINK_TEXT = 'Pokémon Unbound 公式スレッド（PokéCommunity）';
+      var JP_WRONG_REV_MESSAGE = 'このファイルは『ポケットモンスター ファイアレッド』のROM（16MB）のようですが、日本語版で対応しているのは Rev 1 のみです。Rev 0 など別の版では当てられません。英語版ファイアレッドの場合は、先に公式スレッドから本家 Unbound のパッチを当てて英語版 Unbound のROM（32MB）を用意してから、このページでもう一度当ててください。';
+      var UNSUPPORTED_ROM_MESSAGE = '対応していないROMです。英語版 Pokémon Unbound のROM（32MB）か、日本語版ファイアレッド Rev 1 のROM（16MB）を選んでください。';
 
-      const romInput = document.getElementById('rom-input');
-      const fileMeta = document.getElementById('file-meta');
-      const patchBtn = document.getElementById('patch-btn');
-      const statusBox = document.getElementById('status-box');
+      var romInput = document.getElementById('rom-input');
+      var fileMeta = document.getElementById('file-meta');
+      var patchBtn = document.getElementById('patch-btn');
+      var statusBox = document.getElementById('status-box');
 
-      let loadedPatch = null;
-      let expectedSourceCrc32 = null;
-      let patchReady = false;
-      let patchLoadFailed = false;
-      let selectedFile = null;
-      let selectedRomValid = false;
-      let isInspecting = false;
-      let selectionToken = 0;
+      var bpsPatch = null;              // BPS object (RomPatcher.js)
+      var bpsSourceCrc32 = null;
+      var bpsReady = false;
+      var bpsLoadFailed = false;
+      var xdeltaBytes = null;           // Uint8Array
+      var xdeltaReady = false;
+      var xdeltaLoading = false;
+      var xdeltaLoadFailed = false;
+      var selectedFile = null;
+      var selectedRoute = null;         // 'bps' | 'xdelta' | null
+      var isInspecting = false;
+      var selectionToken = 0;
 
       function setStatus(kind, message) {
         statusBox.className = 'status ' + kind;
@@ -360,23 +385,15 @@
         statusBox.textContent = '';
       }
 
-      function readExpectedSourceCrc32(buffer) {
-        if (!buffer || buffer.byteLength < 12) {
-          throw new Error('Invalid BPS patch footer');
-        }
-        const footerView = new DataView(buffer, buffer.byteLength - 12, 12);
-        return footerView.getUint32(0, true);
-      }
-
       function showWrongRomStatus(size) {
         if (size === FIRERED_ROM_SIZE) {
           statusBox.className = 'status err';
           statusBox.textContent = '';
-          const textEl = document.createElement('div');
-          textEl.textContent = FIRERED_ROM_MESSAGE;
-          const linkWrap = document.createElement('div');
+          var textEl = document.createElement('div');
+          textEl.textContent = JP_WRONG_REV_MESSAGE;
+          var linkWrap = document.createElement('div');
           linkWrap.className = 'status-link-wrap';
-          const link = document.createElement('a');
+          var link = document.createElement('a');
           link.href = FIRERED_URL;
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
@@ -389,160 +406,226 @@
         setStatus('err', UNSUPPORTED_ROM_MESSAGE);
       }
 
+      function routeReady() {
+        if (selectedRoute === 'bps') return bpsReady;
+        if (selectedRoute === 'xdelta') return xdeltaReady;
+        return false;
+      }
+
       function updateButtonState() {
-        if (!patchReady) {
+        if (selectedRoute === 'xdelta' && xdeltaLoading) {
           patchBtn.disabled = true;
+          patchBtn.textContent = '日本語版用パッチを読み込み中…';
+          return;
+        }
+        if (selectedRoute === 'xdelta' && xdeltaLoadFailed) {
+          patchBtn.disabled = true;
+          patchBtn.textContent = '日本語版用パッチの読み込みに失敗しました';
+          return;
+        }
+        if (!selectedRoute && bpsLoadFailed && !bpsReady) {
+          patchBtn.disabled = true;
+          patchBtn.textContent = 'パッチの読み込みに失敗しました';
           return;
         }
         patchBtn.textContent = '日本語パッチを適用して保存する';
-        patchBtn.disabled = !selectedFile || isInspecting || !selectedRomValid;
+        patchBtn.disabled = !selectedFile || isInspecting || !selectedRoute || !routeReady();
       }
 
-      async function inspectSelectedFile(file, token) {
-        if (!file || !patchReady || expectedSourceCrc32 === null) {
-          return;
+      function sha256Hex(buffer) {
+        if (window.crypto && window.crypto.subtle) {
+          return window.crypto.subtle.digest('SHA-256', buffer).then(function (digest) {
+            return Array.from(new Uint8Array(digest)).map(function (b) {
+              return b.toString(16).padStart(2, '0');
+            }).join('');
+          });
         }
+        return Promise.resolve(null);
+      }
+
+      function loadXdeltaPatch() {
+        if (xdeltaReady || xdeltaLoading) return;
+        xdeltaLoading = true;
+        xdeltaLoadFailed = false;
+        updateButtonState();
+        fetch(XDELTA_URL, { cache: 'no-cache' }).then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.arrayBuffer();
+        }).then(function (buffer) {
+          xdeltaBytes = new Uint8Array(buffer);
+          xdeltaReady = true;
+          xdeltaLoading = false;
+          updateButtonState();
+        }).catch(function (err) {
+          xdeltaLoading = false;
+          xdeltaLoadFailed = true;
+          updateButtonState();
+          setStatus('err', '日本語版用パッチファイル（unbound-ja-0.8.16.xdelta）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
+        });
+      }
+
+      function inspectSelectedFile(file, token) {
         isInspecting = true;
-        selectedRomValid = false;
+        selectedRoute = null;
         updateButtonState();
         setStatus('info', 'ブラウザ内でROMを確認しています…');
-
-        try {
-          const romBuffer = await file.arrayBuffer();
-          if (token !== selectionToken) {
-            return;
-          }
-          const romCrc32 = HashCalculator.crc32(romBuffer);
-          if (romCrc32 === expectedSourceCrc32) {
-            selectedRomValid = true;
-            clearStatus();
-          } else {
-            selectedRomValid = false;
-            showWrongRomStatus(file.size);
-          }
-        } catch (err) {
-          if (token !== selectionToken) {
-            return;
-          }
-          selectedRomValid = false;
+        return file.arrayBuffer().then(function (buffer) {
+          if (token !== selectionToken) return null;
+          return sha256Hex(buffer).then(function (hex) {
+            if (token !== selectionToken) return;
+            var route = null;
+            if (hex) {
+              if (hex === EN_SOURCE_SHA256) route = 'bps';
+              else if (hex === JP_SOURCE_SHA256) route = 'xdelta';
+            } else {
+              // crypto.subtle が使えない環境向けの代替判別 (CRC32)
+              var crc = HashCalculator.crc32(buffer);
+              if (bpsSourceCrc32 !== null && crc === bpsSourceCrc32) route = 'bps';
+              else if (crc === JP_SOURCE_CRC32) route = 'xdelta';
+            }
+            selectedRoute = route;
+            if (route === 'bps') {
+              clearStatus();
+            } else if (route === 'xdelta') {
+              setStatus('info', '日本語版ファイアレッド Rev 1 のROMです。');
+              loadXdeltaPatch();
+            } else {
+              showWrongRomStatus(file.size);
+            }
+          });
+        }).catch(function (err) {
+          if (token !== selectionToken) return;
+          selectedRoute = null;
           setStatus('err', 'ROMファイルの読み込みに失敗しました：' + (err && err.message ? err.message : String(err)));
-        } finally {
+        }).then(function () {
           if (token === selectionToken) {
             isInspecting = false;
             updateButtonState();
           }
-        }
+        });
       }
 
-      async function loadPatch() {
-        try {
-          const response = await fetch(PATCH_URL, { cache: 'no-cache' });
-          if (!response.ok) {
-            throw new Error('HTTP ' + response.status);
-          }
-          const buffer = await response.arrayBuffer();
-          expectedSourceCrc32 = readExpectedSourceCrc32(buffer);
-          const patchFile = new BinFile(buffer);
-          loadedPatch = BPS.fromFile(patchFile);
-          patchReady = true;
-          updateButtonState();
-          if (selectedFile) {
-            await inspectSelectedFile(selectedFile, selectionToken);
-          }
-        } catch (err) {
-          patchReady = false;
-          patchLoadFailed = true;
-          patchBtn.disabled = true;
-          patchBtn.textContent = 'パッチの読み込みに失敗しました';
-          setStatus('err', 'パッチファイル（unbound-ja-0.8.15.1.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
-        }
+      function readBpsSourceCrc32(buffer) {
+        if (!buffer || buffer.byteLength < 12) throw new Error('Invalid BPS patch footer');
+        var footerView = new DataView(buffer, buffer.byteLength - 12, 12);
+        return footerView.getUint32(0, true);
       }
+
+      function loadBpsPatch() {
+        fetch(BPS_URL, { cache: 'no-cache' }).then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.arrayBuffer();
+        }).then(function (buffer) {
+          bpsSourceCrc32 = readBpsSourceCrc32(buffer);
+          bpsPatch = BPS.fromFile(new BinFile(buffer));
+          bpsReady = true;
+          updateButtonState();
+          if (selectedFile && !selectedRoute) {
+            inspectSelectedFile(selectedFile, selectionToken);
+          }
+        }).catch(function (err) {
+          bpsReady = false;
+          bpsLoadFailed = true;
+          updateButtonState();
+          if (selectedRoute !== 'xdelta') {
+            setStatus('err', 'パッチファイル（unbound-ja-0.8.16.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
+          }
+        });
+      }
+
+      function downloadResult(u8array) {
+        var blob = new Blob([u8array], { type: 'application/octet-stream' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = OUTPUT_FILENAME;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      }
+
+      var SUCCESS_MESSAGE = '完了しました！ ' + OUTPUT_FILENAME + ' のダウンロードを開始しました。\nダウンロードしたファイル名が .gba.txt になったら、ファイルアプリで .txt を消してください。\n旧版からの更新は、同じファイル名（unbound-ja.gba）で差し替えるとゲーム内セーブを引き継げます。\n更新のお知らせは X（@yonayona_rom）、誤字や不具合は報告フォームからどうぞ。';
 
       romInput.addEventListener('change', function () {
         selectionToken += 1;
-        const token = selectionToken;
-        selectedRomValid = false;
+        var token = selectionToken;
+        selectedRoute = null;
         isInspecting = false;
         selectedFile = romInput.files && romInput.files[0] ? romInput.files[0] : null;
         if (selectedFile) {
-          const mb = (selectedFile.size / (1024 * 1024)).toFixed(2);
+          var mb = (selectedFile.size / (1024 * 1024)).toFixed(2);
           fileMeta.textContent = '選択中：' + selectedFile.name + '（' + selectedFile.size.toLocaleString() + ' バイト / ' + mb + ' MB）';
-          if (!patchLoadFailed) {
-            clearStatus();
-          }
+          clearStatus();
           updateButtonState();
-          if (patchReady) {
-            inspectSelectedFile(selectedFile, token);
-          }
+          inspectSelectedFile(selectedFile, token);
         } else {
-          fileMeta.textContent = 'ファイル未選択（対象：英語版 Pokémon Unbound 32MB / .gba）';
-          if (!patchLoadFailed) {
-            clearStatus();
-          }
+          fileMeta.textContent = 'ファイル未選択（対象：英語版 Pokémon Unbound 32MB / 日本語版ファイアレッド Rev 1 16MB）';
+          clearStatus();
           updateButtonState();
         }
       });
 
-      patchBtn.addEventListener('click', async function () {
-        if (!patchReady || !loadedPatch || !selectedFile || !selectedRomValid || isInspecting) {
-          return;
-        }
+      patchBtn.addEventListener('click', function () {
+        if (!selectedFile || !selectedRoute || !routeReady() || isInspecting) return;
+        var route = selectedRoute;
         patchBtn.disabled = true;
         setStatus('info', 'ブラウザ内でROMを照合・パッチ適用しています…');
-
-        try {
-          const romBuffer = await selectedFile.arrayBuffer();
-          const romCrc32 = HashCalculator.crc32(romBuffer);
-          if (romCrc32 !== expectedSourceCrc32) {
-            selectedRomValid = false;
-            showWrongRomStatus(selectedFile.size);
+        selectedFile.arrayBuffer().then(function (romBuffer) {
+          if (route === 'bps') {
+            var romFile = new BinFile(romBuffer);
+            if (!bpsPatch.validateSource(romFile)) {
+              selectedRoute = null;
+              showWrongRomStatus(selectedFile.size);
+              updateButtonState();
+              return null;
+            }
+            var patchedFile = bpsPatch.apply(romFile, true);
+            downloadResult(patchedFile._u8array);
+            setStatus('ok', SUCCESS_MESSAGE);
             updateButtonState();
-            return;
+            return null;
           }
-
-          const romFile = new BinFile(romBuffer);
-          if (!loadedPatch.validateSource(romFile)) {
-            selectedRomValid = false;
-            showWrongRomStatus(selectedFile.size);
-            updateButtonState();
-            return;
+          // xdelta route
+          var XzClass = window['xz-decompress'] && window['xz-decompress'].XzReadableStream;
+          if (!XzClass || !window.XDelta) {
+            throw new Error('xdelta デコーダの読み込みに失敗しました');
           }
-
-          const patchedFile = loadedPatch.apply(romFile, true);
-          const blob = new Blob([patchedFile._u8array], { type: 'application/octet-stream' });
-          const url = URL.createObjectURL(blob);
-
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = OUTPUT_FILENAME;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-
-          setStatus('ok', '完了しました！ ' + OUTPUT_FILENAME + ' のダウンロードを開始しました。\nダウンロードしたファイル名が .gba.txt になったら、ファイルアプリで .txt を消してください。\n旧版からの更新は、同じファイル名（unbound-ja.gba）で差し替えるとゲーム内セーブを引き継げます。\n更新のお知らせは X（@yonayona_rom）、誤字や不具合は報告フォームからどうぞ。');
-        } catch (err) {
-          const msg = err && err.message ? err.message : String(err);
-          if (msg.indexOf('Source ROM checksum mismatch') !== -1) {
-            selectedRomValid = false;
+          return window.XDelta.applyPatch(new Uint8Array(romBuffer), xdeltaBytes, {
+            xzReadableStream: XzClass
+          }).then(function (outBytes) {
+            return sha256Hex(outBytes.buffer.slice(outBytes.byteOffset, outBytes.byteOffset + outBytes.byteLength)).then(function (hex) {
+              if (EXPECTED_OUTPUT_SHA256 && hex && hex !== EXPECTED_OUTPUT_SHA256) {
+                throw new Error('適用結果の照合に失敗しました（想定と違うROMが生成されました）');
+              }
+              downloadResult(outBytes);
+              setStatus('ok', SUCCESS_MESSAGE);
+              updateButtonState();
+            });
+          });
+        }).catch(function (err) {
+          var msg = err && err.message ? err.message : String(err);
+          if (msg.indexOf('Source ROM checksum mismatch') !== -1 || msg.indexOf('checksum mismatch') !== -1 || msg.indexOf('out of range') !== -1) {
+            selectedRoute = null;
             showWrongRomStatus(selectedFile.size);
           } else {
             setStatus('err', 'パッチ適用中にエラーが発生しました：' + msg);
           }
-        } finally {
           updateButtonState();
-        }
+        });
       });
 
-      loadPatch();
+      loadBpsPatch();
+      updateButtonState();
     })();
   </script>
   <script>
     // 版チェック: 選んだ .gba をブラウザ内で SHA-256 計算し、既知の適用済みROM一覧と照合する。
     // 新しい版を追加するときは VERSIONS の先頭へ1行（{ version, sha256 }）を足すだけ。
-    // 配列の先頭が最新版。ハッシュは各版BPSを原版ROMへ適用して実測した値。
+    // 配列の先頭が最新版。ハッシュは各版パッチを原版ROMへ適用して実測した値。
     (function () {
       const VERSIONS = [
+        { version: '0.8.16', sha256: 'f36a18d664b558102defa9ed4137a12928c1b5df21c36e85a881aa37315b1284' },
         { version: '0.8.15.1', sha256: 'c174fd9cc62aebf26e0aa85a0a970ea3fef759f9ff6492e436268444a0f50720' },
         { version: '0.8.15', sha256: 'a075cac64709a4c512064de7d500a2005aec1cfe11b523c3e29c269b6eb2de80' },
         { version: '0.8.14', sha256: 'b5c9f83ebf04b3a806572e4d470ac32ac2f30e5523aa7c227c479986ca660051' },
@@ -562,6 +645,15 @@
       ];
       const LATEST_VERSION = VERSIONS[0].version;
 
+      // パッチ適用前ROMの識別 (版チェックへの組み込み)。
+      // 日本語FR Rev 1 は xdelta ルートの当て元としてここでも案内する。
+      const SOURCE_KNOWN = [
+        { name: '日本語版 ファイアレッド Rev 1', sha256: 'cec5fc4dbe38cd8026bd6664a1a041d9dc91e8d4249bab04e7bde70c3cdf4e06',
+          text: 'これは日本語版『ポケットモンスター ファイアレッド』Rev 1 のROM（日本語化パッチ適用前）です。このページ上のパッチャーで、このROMに日本語化パッチを当てられます。' },
+        { name: '英語版 Pokémon Unbound', sha256: '7aa25bbf568f7cfcf6ee1cf2e9e6ff637350b3d0705c2375cabb6baa7d9739f7',
+          text: 'これは英語版 Pokémon Unbound のROM（日本語化パッチ適用前）です。このページ上のパッチャーで、このROMに日本語化パッチを当てられます。' },
+      ];
+
       const input = document.getElementById('version-check-input');
       const meta = document.getElementById('version-check-meta');
       const result = document.getElementById('version-check-result');
@@ -577,6 +669,10 @@
           return { kind: 'info', version: hit.version, latest: false,
             text: 'これは日本語化パッチ ' + hit.version + ' です。最新は ' + LATEST_VERSION +
               ' です。同じファイル名（unbound-ja.gba）で差し替えれば、セーブを引き継いで更新できます。' };
+        }
+        const src = SOURCE_KNOWN.find(function (s) { return s.sha256 === hex; });
+        if (src) {
+          return { kind: 'info', version: null, latest: false, source: src.name, text: src.text };
         }
         return { kind: 'err', version: null, latest: false,
           text: '一覧にはない版か、原版ROM（英語版・パッチ未適用）の可能性があります。' };
@@ -628,6 +724,7 @@
       // サポート・検証用に照合ロジックを公開（UIの表示とは無関係）
       window.ubVersionCheck = {
         VERSIONS: VERSIONS,
+        SOURCE_KNOWN: SOURCE_KNOWN,
         LATEST_VERSION: LATEST_VERSION,
         identifyByHash: identifyByHash,
         identifyFile: identifyFile,
