@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ポケモンアンバウンド（Pokémon Unbound）日本語化パッチ（0.8.17.1）Webパッチャー</title>
+  <title>ポケモンアンバウンド（Pokémon Unbound）日本語化パッチ（0.9）Webパッチャー</title>
   <meta name="description" content="ポケモンアンバウンド（Pokémon Unbound）の非公式日本語化パッチです。ブラウザでそのまま当てられるWebパッチャーで、日本語版ファイアレッド（Rev 1）と英語版Unboundの両方に対応しています。">
   <style>
     :root {
@@ -209,8 +209,8 @@
 <body>
   <main class="container">
     <header>
-      <h1>ポケモンアンバウンド（Pokémon Unbound）日本語化パッチ（0.8.17.1）</h1>
-      <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー（0.8.17.1 / 2026年12月24日更新・英語版 Unbound / 日本語版ファイアレッド Rev 1 両対応）</p>
+      <h1>ポケモンアンバウンド（Pokémon Unbound）日本語化パッチ（0.9）</h1>
+      <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー（0.9 / 2026年12月25日更新・英語版 Unbound / 日本語版ファイアレッド Rev 1 両対応）</p>
     </header>
 
     <section class="card">
@@ -256,7 +256,7 @@
     <section class="card">
       <h2>対象ROM・パッチ情報</h2>
       <ul>
-        <li>パッチ：<code>unbound-ja-0.8.17.1.bps</code>（英語版 Unbound 用）／<code>unbound-ja-0.8.17.1.xdelta</code>（日本語版ファイアレッド Rev 1 用）</li>
+        <li>パッチ：<code>unbound-ja-0.9.bps</code>（英語版 Unbound 用）／<code>unbound-ja-0.9.xdelta</code>（日本語版ファイアレッド Rev 1 用）</li>
         <li>出力ファイル名：<code>unbound-ja.gba</code></li>
         <li>対象ROM（英語版）：英語版 Pokémon Unbound（33,554,432 バイト / 32MB）</li>
         <li>対象ROM（日本語版）：日本語版『ポケットモンスター ファイアレッド』Rev 1（16,777,216 バイト / 16MB）。Rev 0 など他の版には当てられません。</li>
@@ -270,22 +270,23 @@
 
     <section class="card" id="bugs">
       <h2>不具合の対応状況</h2>
-      <p>今の版は 0.8.17.1 です。同じ症状が起きた時は、報告の前にここを確認してみてください。</p>
-      <h3>確認中</h3>
-      <ul class="bug-list">
-        <li>ポケモンの能力・おぼえているわざ画面の上部に紫の四角形が出る報告（1件いただき確認中。再現する場合は報告フォームからセーブとスクリーンショットをお送りください）</li>
-      </ul>
+      <p>今の版は 0.9 です。同じ症状が起きた時は、報告の前にここを確認してみてください。</p>
       <h3>直し中</h3>
       <ul class="bug-list">
-        <li>一部の台詞が英語のまま</li>
-        <li>トレーナーカードや設定画面の一部表示（「Money」「Light」「Dark」）が英語のまま</li>
-        <li>かんたん会話が英語のまま</li>
-        <li>技の詳細ラベルが並ぶ画面は、表示の確認がまだ</li>
+        <li>UI 画像として埋め込まれている英語表示（テキストではなく画像データ側の差し替えが必要になるため、次版以降で対応予定）</li>
         <li>スタッフロールの一部で、単語の途中で改行する</li>
         <li>ポケモンセンターの定型文は、時間帯で変わらない</li>
       </ul>
       <h3>直った</h3>
       <ul class="bug-list">
+        <li>主要キャラクター・公式ゲストの台詞の役作り刷新（758件）と公式ゲストのネームボックス修正（3件：スズナ・クロツグ・シロナ）（0.9）</li>
+        <li>会話・メッセージの改行位置と文節区切りの全面見直し（5,532件＋追補156件）（0.9）</li>
+        <li>技説明の右端切れを全件修理（156件／143技 → 残件0件、技思い出し画面の4行上限も同時に解消）（0.9）</li>
+        <li>到達可能な未訳箇所の日本語化（バトルタワー対戦形式名・メール作成の簡易会話語彙と見出し「そのた」・ミッションログ並替見出しほか）と、到達不能161件の確定（0.9）</li>
+        <li>サマリー画面の技一覧で長い技名（8文字の技名）が右端で切れる不具合を修理（全922技で切れ0件）（0.9）</li>
+        <li>ポケモンの能力・おぼえているわざ画面の上部に紫の四角形が出る不具合を修理（圧縮画像領域の破損を復元、実機確認済み）（0.9）</li>
+        <li>特性「おみとおし」の英語残りを日本語化し、ポケモン図鑑のたかさ・おもさをメートル法（m / kg）表示に対応（0.9）</li>
+        <li>動的バッファ直後の文字化け・ダイアログ枠のはみ出し・半角数字デコード異常、およびテキスト破損・混入・誤訳・用語表記（アクラヴ／シャドウ／司令本部など）の修理（0.9）</li>
         <li>特定の場面で表示される きのみ・どうぐのリスト が英語のまま残っていた箇所を日本語に修正（0.8.17.1）</li>
         <li>わざの説明文の折り返し（631箇所：行頭の余分な空白の除去、5行あふれ6件の4行以内化、言葉の途中で切れていた改行の修正）</li>
         <li>会話文の行頭の余分な空白（150件）と言葉の途中で切れていた改行の修正</li>
@@ -361,19 +362,19 @@
     (function () {
       'use strict';
       /*
-       * 双ルート対応パッチャー (0.8.17.1):
-       *  - 英語版 Pokémon Unbound (32MB) → BPS (unbound-ja-0.8.17.1.bps)
-       *  - 日本語版 ファイアレッド Rev 1 (16MB) → xdelta (unbound-ja-0.8.17.1.xdelta)
+       * 双ルート対応パッチャー (0.9):
+       *  - 英語版 Pokémon Unbound (32MB) → BPS (unbound-ja-0.9.bps)
+       *  - 日本語版 ファイアレッド Rev 1 (16MB) → xdelta (unbound-ja-0.9.xdelta)
        * ROM の判別は SHA-256 で行う (crypto.subtle が無い環境では CRC32 で代替)。
        * xdelta パッチ (約16.5MB) は日本語版ROMが選ばれた時だけ遅延読み込みする。
        */
-      var BPS_URL = './unbound-ja-0.8.17.1.bps';
-      var XDELTA_URL = './unbound-ja-0.8.17.1.xdelta';
+      var BPS_URL = './unbound-ja-0.9.bps';
+      var XDELTA_URL = './unbound-ja-0.9.xdelta';
       var OUTPUT_FILENAME = 'unbound-ja.gba';
       var EN_SOURCE_SHA256 = '7aa25bbf568f7cfcf6ee1cf2e9e6ff637350b3d0705c2375cabb6baa7d9739f7';
       var JP_SOURCE_SHA256 = 'cec5fc4dbe38cd8026bd6664a1a041d9dc91e8d4249bab04e7bde70c3cdf4e06';
       var JP_SOURCE_CRC32 = 0xbb640df7;
-      var EXPECTED_OUTPUT_SHA256 = 'e046ea0700a62add70f166a9d64291a383835025f7d7eb0d635e964494cb580f';
+      var EXPECTED_OUTPUT_SHA256 = '7607e5ad583cf29fa806636ea242555b6509c9e435f28b93a21acffd14de237f';
       var FIRERED_ROM_SIZE = 16777216;
       var FIRERED_URL = 'https://www.pokecommunity.com/showthread.php?t=382178';
       var FIRERED_LINK_TEXT = 'Pokémon Unbound 公式スレッド（PokéCommunity）';
@@ -483,7 +484,7 @@
           xdeltaLoading = false;
           xdeltaLoadFailed = true;
           updateButtonState();
-          setStatus('err', '日本語版用パッチファイル（unbound-ja-0.8.17.1.xdelta）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
+          setStatus('err', '日本語版用パッチファイル（unbound-ja-0.9.xdelta）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
         });
       }
 
@@ -551,7 +552,7 @@
           bpsLoadFailed = true;
           updateButtonState();
           if (selectedRoute !== 'xdelta') {
-            setStatus('err', 'パッチファイル（unbound-ja-0.8.17.1.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
+            setStatus('err', 'パッチファイル（unbound-ja-0.9.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
           }
         });
       }
@@ -648,6 +649,7 @@
     // 配列の先頭が最新版。ハッシュは各版パッチを原版ROMへ適用して実測した値。
     (function () {
       const VERSIONS = [
+        { version: '0.9', sha256: '7607e5ad583cf29fa806636ea242555b6509c9e435f28b93a21acffd14de237f' },
         { version: '0.8.17.1', sha256: 'e046ea0700a62add70f166a9d64291a383835025f7d7eb0d635e964494cb580f' },
         { version: '0.8.17', sha256: 'f4aeae95d5c1f32fd2ed74ffcdb36126000d5e33bbe635f6fb4e0d89741b1c57' },
         { version: '0.8.16.1', sha256: '5c66d15b7b3506c98339f4fcd86bb3f08601e0628544fc8baab706e6136c9f1d' },
