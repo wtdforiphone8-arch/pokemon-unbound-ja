@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ポケモンアンバウンド（Pokémon Unbound）日本語化パッチ（1.0）Webパッチャー</title>
+  <title>ポケモンアンバウンド（Pokémon Unbound）日本語化パッチ（1.0.1）Webパッチャー</title>
   <meta name="description" content="ポケモンアンバウンド（Pokémon Unbound）の非公式日本語化パッチです。ブラウザでそのまま当てられるWebパッチャーで、日本語版ファイアレッド（Rev 1）と英語版Unboundの両方に対応しています。">
   <style>
     :root {
@@ -209,8 +209,8 @@
 <body>
   <main class="container">
     <header>
-      <h1>ポケモンアンバウンド（Pokémon Unbound）日本語化パッチ（1.0）</h1>
-      <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー（1.0 / 2026年12月30日更新・英語版 Unbound / 日本語版ファイアレッド Rev 1 両対応）</p>
+      <h1>ポケモンアンバウンド（Pokémon Unbound）日本語化パッチ（1.0.1）</h1>
+      <p class="subtitle">漢字混じり日本語化パッチ Webパッチャー（1.0.1 / 2026年12月31日更新・英語版 Unbound / 日本語版ファイアレッド Rev 1 両対応）</p>
     </header>
 
     <section class="card">
@@ -256,7 +256,7 @@
     <section class="card">
       <h2>対象ROM・パッチ情報</h2>
       <ul>
-        <li>パッチ：<code>unbound-ja-1.0.bps</code>（英語版 Unbound 用）／<code>unbound-ja-1.0.xdelta</code>（日本語版ファイアレッド Rev 1 用）</li>
+        <li>パッチ：<code>unbound-ja-1.0.1.bps</code>（英語版 Unbound 用）／<code>unbound-ja-1.0.1.xdelta</code>（日本語版ファイアレッド Rev 1 用）</li>
         <li>出力ファイル名：<code>unbound-ja.gba</code></li>
         <li>対象ROM（英語版）：英語版 Pokémon Unbound（33,554,432 バイト / 32MB）</li>
         <li>対象ROM（日本語版）：日本語版『ポケットモンスター ファイアレッド』Rev 1（16,777,216 バイト / 16MB）。Rev 0 など他の版には当てられません。</li>
@@ -270,7 +270,7 @@
 
     <section class="card" id="bugs">
       <h2>不具合の対応状況</h2>
-      <p>今の版は 1.0 です。同じ症状が起きた時は、報告の前にここを確認してみてください。</p>
+      <p>今の版は 1.0.1 です。同じ症状が起きた時は、報告の前にここを確認してみてください。</p>
       <h3>直し中</h3>
       <ul class="bug-list">
         <li>一部の文章で、改行位置が語の途中に来るなど、表示が不自然な箇所が数件（スタッフロールの一部など。次版で改善予定）</li>
@@ -281,6 +281,7 @@
       </ul>
       <h3>直った</h3>
       <ul class="bug-list">
+        <li>プロローグの回想シーン（橋の上）でノイズが鳴ってフリーズする不具合（1.0で発生／報告を受けて修正）（1.0.1）</li>
         <li>イベントまわりの不具合（ニューゲーム時に特定の選択（「説明」）で進行できなくなる不具合、ミッション表示の不整合など）と、「たにまの洞窟 1F」の入口まわりのマップ表示崩れ（0.9 にも含まれていた表示崩れ）を修理（1.0）</li>
         <li>文と文の区切りが抜けて文章がくっついて表示される箇所（755件）と、区切りが入りすぎて文が細切れになる箇所（1,100件超）を修理（1.0）</li>
         <li>ゼフ（全172件）とメインキャラクター38人（全1,642件）の台詞を見直し、誤訳・直訳調・表記のブレなど要検討の約200件を修理。性別で呼びかけが変わる文も話者と合う形にし、英語のまま残っていた断片（道具の複数拾得、持ち物交換、技の習得など）を日本語化（1.0）</li>
@@ -373,14 +374,14 @@
     (function () {
       'use strict';
       /*
-       * 双ルート対応パッチャー (1.0):
-       *  - 英語版 Pokémon Unbound (32MB) → BPS (unbound-ja-1.0.bps)
-       *  - 日本語版 ファイアレッド Rev 1 (16MB) → xdelta (unbound-ja-1.0.xdelta)
+       * 双ルート対応パッチャー (1.0.1):
+       *  - 英語版 Pokémon Unbound (32MB) → BPS (unbound-ja-1.0.1.bps)
+       *  - 日本語版 ファイアレッド Rev 1 (16MB) → xdelta (unbound-ja-1.0.1.xdelta)
        * ROM の判別は SHA-256 で行う (crypto.subtle が無い環境では CRC32 で代替)。
        * xdelta パッチ (約16.5MB) は日本語版ROMが選ばれた時だけ遅延読み込みする。
        */
-      var BPS_URL = './unbound-ja-1.0.bps';
-      var XDELTA_URL = './unbound-ja-1.0.xdelta';
+      var BPS_URL = './unbound-ja-1.0.1.bps';
+      var XDELTA_URL = './unbound-ja-1.0.1.xdelta';
       var OUTPUT_FILENAME = 'unbound-ja.gba';
       var EN_SOURCE_SHA256 = '7aa25bbf568f7cfcf6ee1cf2e9e6ff637350b3d0705c2375cabb6baa7d9739f7';
       var JP_SOURCE_SHA256 = 'cec5fc4dbe38cd8026bd6664a1a041d9dc91e8d4249bab04e7bde70c3cdf4e06';
@@ -495,7 +496,7 @@
           xdeltaLoading = false;
           xdeltaLoadFailed = true;
           updateButtonState();
-          setStatus('err', '日本語版用パッチファイル（unbound-ja-1.0.xdelta）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
+          setStatus('err', '日本語版用パッチファイル（unbound-ja-1.0.1.xdelta）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
         });
       }
 
@@ -563,7 +564,7 @@
           bpsLoadFailed = true;
           updateButtonState();
           if (selectedRoute !== 'xdelta') {
-            setStatus('err', 'パッチファイル（unbound-ja-1.0.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
+            setStatus('err', 'パッチファイル（unbound-ja-1.0.1.bps）の読み込みに失敗しました。ページを再読み込みしてください。\n詳細: ' + (err && err.message ? err.message : String(err)));
           }
         });
       }
@@ -660,6 +661,7 @@
     // 配列の先頭が最新版。ハッシュは各版パッチを原版ROMへ適用して実測した値。
     (function () {
       const VERSIONS = [
+        { version: '1.0.1', sha256: '2e0bc877bc4292340fc5a1411e34aba34c0114839da7a83030ce1bc9b8be792f' },
         { version: '1.0', sha256: 'eaccd9347f1c8860ed85ba097f6996bf4c6730e58e200f8f1e6ea550b4bc0022' },
         { version: '0.9', sha256: '7607e5ad583cf29fa806636ea242555b6509c9e435f28b93a21acffd14de237f' },
         { version: '0.8.17.1', sha256: 'e046ea0700a62add70f166a9d64291a383835025f7d7eb0d635e964494cb580f' },
